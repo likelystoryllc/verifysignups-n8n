@@ -1,0 +1,41 @@
+{
+  "name": "n8n-nodes-verifysignups",
+  "version": "0.1.1",
+  "description": "n8n community node for VerifySignups — verify email addresses, detect disposable and invalid emails",
+  "keywords": [
+    "n8n-community-node-package",
+    "email",
+    "verification",
+    "validation",
+    "disposable"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "VerifySignups"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/verifysignups/n8n-nodes-verifysignups"
+  },
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc && npm run copy-icons",
+    "copy-icons": "cp nodes/VerifySignups/verifysignups.svg dist/nodes/VerifySignups/",
+    "dev": "tsc --watch",
+    "lint": "eslint nodes credentials --ext .ts"
+  },
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/VerifySignupsApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/VerifySignups/VerifySignups.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "n8n-workflow": "*",
+    "typescript": "^5.0.0"
+  }
+}
